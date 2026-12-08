@@ -35,3 +35,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Apply-WinFDPatch.ps1"
 | --- | --- |
 | 未修正のβ627 | `3f8d9bc68911fb7995528444d2b693cd7ecd1e698072bd280af0c95db0e7f9b6` |
 | 修正済みp5 | `56fe73591c4de25dc597ea28715ec3f41b4f4272f332c7ae3e5a8c7fd0743de4` |
+
+## 利用上の注意
+
+このパッチは、WinFD 1.05b Build 627向けの非公式パッチです。すべての環境での動作を保証するものではありません。適用前に元の実行ファイルと重要なデータをバックアップし、ご自身の判断と責任でご利用ください。コピーや削除の動作を確認する際は、まずテスト用のファイルでお試しください。
