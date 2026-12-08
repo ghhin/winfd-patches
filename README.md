@@ -4,14 +4,30 @@ WinFD 1.05b Build 627 用の累積修正パッチです。最新の修正版は 
 
 ## 対象ファイルの入手
 
-[WinFD β版ダウンロードページ](https://www.starseed.ne.jp/winfd/beta/index.html) から **1.05b Build 627** の自己解凍ファイル `wfd_b627.exe` を入手し、展開してください。パッチの対象は自己解凍ファイルではなく、展開された未修正の `WinFD.exe` です。
+WinFD β版ダウンロードページのURIは `https://www.starseed.ne.jp/winfd/beta/index.html` です。ブラウザーのアドレス欄に貼り付け、**1.05b Build 627** の自己解凍ファイル `wfd_b627.exe` を入手して展開してください。パッチの対象は展開された未修正の `WinFD.exe` です。
 
-## 適用方法
+## ドラッグ＆ドロップで適用
 
 1. このリポジトリを **Code → Download ZIP** でダウンロードし、展開します。
 2. WinFDを終了し、未修正の実行ファイルを `Apply-WinFDPatch.cmd` にドラッグ＆ドロップします。
 3. 元ファイルと同じフォルダに `WinFD_b627-patched-r5.exe` が生成されます。
 4. 現在の実行ファイルをバックアップしてから修正版を使います。「ヘルプ(H) → バージョン情報(A)」で `Version 1.05b 627 p5` と表示されれば適用済みです。
+
+## コマンドラインで適用
+
+リポジトリのZIPを展開し、`Apply-WinFDPatch.ps1` があるフォルダでPowerShellを開きます。WinFDを終了し、`-Source` に展開済みの未修正 `WinFD.exe` のパスを指定して実行します。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Apply-WinFDPatch.ps1" -Source "C:\WinFD\WinFD.exe"
+```
+
+元ファイルと同じフォルダに `WinFD_b627-patched-r5.exe` が生成されます。出力先を変える場合は、既存フォルダ内の新しいファイル名を `-Destination` に指定します。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Apply-WinFDPatch.ps1" -Source "C:\WinFD\WinFD.exe" -Destination "C:\WinFD\WinFD-p5.exe"
+```
+
+`-ExecutionPolicy Bypass` は、このコマンドで起動するPowerShellプロセスに適用されます。
 
 パッチは入力と出力のSHA-256を確認し、元ファイルや既存の出力を上書きしません。実行ファイル本体は同梱していません。
 
